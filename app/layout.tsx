@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Link from "next/link";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+import NavBar from "@/components/NavBar";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: "Course Catalog",
@@ -13,41 +17,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru">
+    <html lang="ru" className={cn("font-sans", geist.variable)}>
       <body className="min-h-screen bg-gray-50 text-gray-900">
         <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
           <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
             <span className="font-bold text-xl text-blue-600">
               Course Catalog
             </span>
-            <nav>
-              <ul className="flex gap-6 text-sm font-medium">
-                <li>
-                  <Link
-                    href="/"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/courses"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    Courses
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    About
-                  </Link>
-                </li>
-              </ul>
-            </nav>
+            <NavBar />
           </div>
         </header>
         <main className="max-w-5xl mx-auto px-6 py-10">{children}</main>

@@ -15,5 +15,5 @@ export default function NotFound() {
         Вернуться к списку курсов
       </Link>
     </section>
-  );
+  ); 
 }
