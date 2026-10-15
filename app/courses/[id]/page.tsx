@@ -1,12 +1,9 @@
 import { notFound } from "next/navigation";
-import { getCourse, getCourses } from "@/lib/courses";
+import { getCourse } from "@/lib/courses";
 import LikeButton from "@/components/LikeButton";
+import { EnrollForm } from "@/components/EnrollForm";
 import Link from "next/link";
 
-export async function generateStaticParams() {
-  const courses = await getCourses();
-  return courses.map((course) => ({ id: course.id }));
-}
 export default async function CoursePage({
   params,
 }: {
@@ -42,7 +39,12 @@ export default async function CoursePage({
         )}
       </div>
 
-      <LikeButton initialLikes={course.likes} />
+      <LikeButton courseId={course.id} initialLikes={course.likes} />
+
+      <div className="mt-8">
+        <h2 className="text-xl font-semibold mb-4">Записаться на курс</h2>
+        <EnrollForm courseId={course.id} />
+      </div>
     </section>
   );
 }
