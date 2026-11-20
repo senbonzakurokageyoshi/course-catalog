@@ -6,6 +6,8 @@ const links = [
   { href: '/', label: 'Home' },
   { href: '/courses', label: 'Courses' },
   { href: '/filter', label: 'Filter' },
+  { href: '/my-courses', label: 'My Courses (GraphQL)' },
+  { href: '/my-courses-rest', label: 'My Courses (REST)' },
   { href: '/about', label: 'About' },
 ];
 
