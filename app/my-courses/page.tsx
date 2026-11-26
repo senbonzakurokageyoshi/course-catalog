@@ -4,7 +4,6 @@ const MY_COURSES = `
   query MyCourses($id: ID!) {
     student(id: $id) {
       name
-      email
       enrollments {
         id
         enrolledAt
@@ -17,7 +16,6 @@ const MY_COURSES = `
 type MyCourses = {
   student: {
     name: string;
-    email: string;
     enrollments: {
       id: string;
       enrolledAt: string;
@@ -53,7 +51,6 @@ export default async function MyCoursesGraphQLPage() {
           <span className="text-xs text-blue-400">— 1 запрос, 1 раунд</span>
         </div>
         <h1 className="text-2xl font-bold text-gray-900">{student.name}</h1>
-        <p className="text-sm text-gray-500 mt-0.5">{student.email}</p>
         <p className="text-sm text-gray-600 mt-2">
           Записан на{" "}
           <span className="font-semibold">{student.enrollments.length}</span>{" "}

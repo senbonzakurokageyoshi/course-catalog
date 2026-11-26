@@ -3,6 +3,7 @@ import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import NavBar from "@/components/NavBar";
+import AuthButton from "@/components/AuthButton";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -25,6 +26,7 @@ export default function RootLayout({
               Course Catalog
             </span>
             <NavBar />
+            <AuthButton />
           </div>
         </header>
         <main className="max-w-5xl mx-auto px-6 py-10">{children}</main>
